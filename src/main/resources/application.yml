@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: inventory-service
+  datasource:
+    url: jdbc:h2:mem:inventory;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+
+server:
+  port: 8080
+  request:
+    header:
+      forwarded:
+        # Spring Boot 4.1: server.forward-headers-strategy=native
+        strategy: web-server
+  tomcat:
+    servlet:
+      # Spring Boot 4.1: server.tomcat.use-relative-redirects. 4.2 changed the
+      # default to true; this service keeps absolute redirects until clients are checked.
+      use-relative-redirects: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
